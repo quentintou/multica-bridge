@@ -1,5 +1,10 @@
 # multica-bridge
 
+![The Voice-Controlled, Sovereign AI Crew Architecture](docs/architecture-diagram.png)
+
+> Full architecture article on X: [How I'm Building a Voice-Controlled, Open-Source AI Crew From My iPhone](https://x.com/quentin_t/status/2125882634320392372) · [Demo video](https://x.com/quentin_t/status/2125882687898464533)
+
+
 A tiny, zero-dependency Python CLI + headless Zeron plugin that connects **Zeron iOS Voice** (or any local coding agent CLI: Claude Code, Codex, Hermes, Pi, OpenCode) to all your **Multica** workspaces.
 
 Instead of asking a voice model to juggle raw workspace UUIDs and verbose JSON payloads, `multica-bridge` resolves workspaces by name, locates tickets across workspaces by short ID (`MED-14`, `AGY-12`, `PRD-08`), and returns concise `--voice` briefs ready to be read aloud in 10 seconds.
