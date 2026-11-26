@@ -1,0 +1,132 @@
+{
+  "id": "multica-bridge",
+  "name": "Multica Bridge",
+  "version": "0.1.0",
+  "description": "Connect Zeron voice and chat agents directly to your Multica workspaces, squads, issues, and autopilots via multica-bridge.",
+  "entry": "init.luau",
+  "service": "service.luau",
+  "permissions": [
+    "service",
+    "commands",
+    "tools"
+  ],
+  "commands": [
+    "multica-bridge"
+  ],
+  "tools": [
+    {
+      "name": "multica_brief",
+      "description": "Get a concise status brief across all Multica workspaces (unread inbox counts, tasks awaiting review or blocked, active autopilots, online runtimes).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "workspace": {
+            "type": "string",
+            "description": "Optional workspace slug or name (e.g. agency, studio, product)."
+          },
+          "voice": {
+            "type": "boolean",
+            "description": "Return concise spoken-friendly text when true, structured JSON when false."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "multica_show_issue",
+      "description": "Read details and recent comments for a Multica issue by identifier (e.g. MED-14, AGY-12).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "workspace": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "identifier"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "multica_create_issue",
+      "description": "Create a new task in a Multica workspace and optionally assign it to an agent, squad, or human teammate.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "workspace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "assignee": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace",
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "multica_comment_issue",
+      "description": "Post feedback or approval on a Multica issue, optionally steering an active agent run or advancing the issue status.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "minLength": 1
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          },
+          "steer_active": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "identifier",
+          "body"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "multica_list_autopilots",
+      "description": "List configured Multica autopilots (cron or webhook proactive agents) across workspaces.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "workspace": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ]
+}
