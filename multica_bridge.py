@@ -21,7 +21,7 @@ from typing import Any
 DEFAULT_MAC_MULTICA_BIN = Path(
     "/Applications/Multica.app/Contents/Resources/app.asar.unpacked/resources/bin/multica"
 )
-DEFAULT_DESKTOP_PROFILE = "desktop-api.multica.ai"
+DEFAULT_DESKTOP_PROFILE = "desktop-multica.myagents.run"  # ancien Multica cloud (desktop-api.multica.ai) plus utilisé depuis le 15/12/2026
 ATTENTION_STATUSES = ("in_review", "blocked", "in_progress", "production")
 
 
